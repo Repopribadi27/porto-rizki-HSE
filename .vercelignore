@@ -1,0 +1,9 @@
+# .vercelignore — berkas yang TIDAK boleh ikut ter-publikasi.
+.workbuddy-ai/
+README.md
+_*.txt
+.vercel/
+.git/
+.gitignore
+node_modules/
+dist/

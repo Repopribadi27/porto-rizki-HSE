@@ -1,0 +1,11 @@
+.vercel/
+.env*
+node_modules/
+dist/
+*.local
+*.log
+.DS_Store
+
+# Catatan internal & memori kerja — jangan pernah ikut ter-deploy.
+.workbuddy-ai/
+_*.txt

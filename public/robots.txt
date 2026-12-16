@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://porto-ahmad-rizki.vercel.app/sitemap.xml

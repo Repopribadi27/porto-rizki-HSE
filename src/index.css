@@ -1,0 +1,1299 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Velvet Bordeaux — Quiet Luxury 07/10 (#E6E7E9 -> #A8ADB6 -> #454B55 -> #171A21) */
+  --bordeaux-50: #E6E7E9;
+  --bordeaux-200: #A8ADB6;
+  --bordeaux-500: #454B55;
+  --bordeaux-700: #333943;
+  --bordeaux-900: #171A21;
+  --bordeaux-deep: #0B0D11;
+  --bordeaux-void: #060709;
+
+  --glass-outer: rgba(23, 26, 33, 0.58);
+  --glass-inner: rgba(11, 13, 17, 0.64);
+  --glass-pill: rgba(69, 75, 85, 0.30);
+  --glass-pill-hover: rgba(69, 75, 85, 0.54);
+
+  --ink-primary: #F4F5F6;
+  --ink-secondary: #D8DBDF;
+  --ink-accent: #A8ADB6;
+  --ink-muted: #B9BEC6;
+  --ink-subtle: #8E939C;
+
+  --pill-pearl: #E6E7E9;
+  --pill-pearl-ink: #171A21;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--bordeaux-deep);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6.5rem;
+}
+
+/* Keyboard-only skip link: off-screen until focused, then a high-contrast Velvet Bordeaux Pearl pill */
+.skip-link {
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(230, 231, 233, 0.45);
+  background: #E6E7E9;
+  color: #171A21;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 18px 40px -14px rgba(6, 7, 9, 0.78);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 1.5rem));
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 180ms ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  outline: 2px solid #E6E7E9;
+  outline-offset: 3px;
+}
+
+/* Every anchor target clears the floating capsule navbar instead of hiding under it */
+[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+/* Programmatic focus after the skip link should not paint a full-page outline */
+main:focus {
+  outline: none;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-secondary: #F4F5F6;
+    --ink-muted: #E6E7E9;
+    --ink-subtle: #A8ADB6;
+  }
+  .glass-inner {
+    border-color: rgba(230, 231, 233, 0.34);
+  }
+  .glass-obsidian {
+    background: linear-gradient(155deg, rgba(45, 51, 61, 0.74) 0%, rgba(11, 13, 17, 0.92) 100%);
+  }
+}
+
+@media (forced-colors: active) {
+  .glass-obsidian,
+  .glass-inner,
+  .glass-pill-dark {
+    border: 1px solid CanvasText;
+  }
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+body {
+  background-color: var(--bordeaux-deep);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Crushed Silk Velvet Bordeaux Studio Atmosphere (#E6E7E9 shimmer -> #A8ADB6 -> #454B55 -> #171A21) */
+.bg-obsidian-silk {
+  background-color: #0B0D11;
+  background-image:
+    radial-gradient(ellipse 74% 48% at 76% 8%, rgba(168, 173, 182, 0.14) 0%, rgba(69, 75, 85, 0.22) 42%, transparent 78%),
+    radial-gradient(ellipse 58% 42% at 14% 46%, rgba(230, 231, 233, 0.08) 0%, rgba(69, 75, 85, 0.14) 48%, transparent 76%),
+    linear-gradient(132deg, rgba(230, 231, 233, 0.075) 0%, rgba(168, 173, 182, 0.11) 24%, rgba(69, 75, 85, 0.18) 46%, rgba(23, 26, 33, 0.88) 74%, rgba(11, 13, 17, 0.96) 100%),
+    linear-gradient(180deg, rgba(23, 26, 33, 0.68) 0%, rgba(11, 13, 17, 0.92) 44%, rgba(23, 26, 33, 0.88) 100%);
+}
+
+.bg-silk-sheen-panel {
+  background-color: #12151C;
+  background-image:
+    radial-gradient(ellipse 78% 66% at 16% 12%, rgba(168, 173, 182, 0.17) 0%, rgba(69, 75, 85, 0.22) 46%, transparent 78%),
+    linear-gradient(138deg, rgba(69, 75, 85, 0.34) 0%, rgba(23, 26, 33, 0.90) 56%, rgba(11, 13, 17, 0.96) 100%);
+}
+
+/* Fine 2% Fractal Dithering Overlay preventing gradient banding */
+.silk-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Aged Bordeaux Liquid Glass with Vintage Mauve Directional Specular Rim */
+.glass-obsidian {
+  position: relative;
+  background: linear-gradient(155deg, rgba(38, 43, 52, 0.56) 0%, rgba(13, 15, 20, 0.85) 100%);
+  backdrop-filter: blur(28px) saturate(122%);
+  -webkit-backdrop-filter: blur(28px) saturate(122%);
+  box-shadow:
+    0 24px 56px -18px rgba(6, 7, 9, 0.82),
+    0 2px 6px rgba(6, 7, 9, 0.5),
+    inset 0 1px 0 rgba(230, 231, 233, 0.22);
+}
+
+.glass-obsidian::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    140deg,
+    rgba(230, 231, 233, 0.34) 0%,
+    rgba(168, 173, 182, 0.14) 46%,
+    rgba(69, 75, 85, 0.30) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Permukaan opak untuk kartu yang menumpuk (Lapis Kendali): gradasi garnet
+   yang sama dengan panel sutra, tetapi diracik padat tanpa alfa tembus —
+   kartu di bawahnya tidak boleh menyusup terlihat saat tertumpuk. */
+.stack-card-surface {
+  background-color: #0E1015;
+  background-image:
+    radial-gradient(ellipse 78% 66% at 16% 12%, rgba(168, 173, 182, 0.17) 0%, rgba(69, 75, 85, 0.13) 46%, transparent 76%),
+    linear-gradient(145deg, #1E222B 0%, #10131A 56%, #060709 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.glass-inner {
+  background: rgba(11, 13, 17, 0.64);
+  border: 1px solid rgba(168, 173, 182, 0.18);
+  box-shadow: inset 0 1px 0 rgba(230, 231, 233, 0.08);
+}
+
+.glass-pill-dark {
+  background: rgba(69, 75, 85, 0.30);
+  border: 1px solid rgba(168, 173, 182, 0.26);
+  color: #E6E7E9;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-pill-dark:hover {
+    background: rgba(69, 75, 85, 0.54);
+    border-color: rgba(230, 231, 233, 0.44);
+    color: #F4F5F6;
+  }
+}
+
+.btn-bordeaux-pearl {
+  background-color: #E6E7E9;
+  color: #171A21;
+  box-shadow:
+    0 10px 26px -8px rgba(69, 75, 85, 0.52),
+    inset 0 1px 0 #ffffff;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-bordeaux-pearl:hover {
+    background-color: #F4F5F6;
+    box-shadow:
+      0 14px 30px -8px rgba(168, 173, 182, 0.42),
+      inset 0 1px 0 #ffffff;
+  }
+}
+
+.btn-bordeaux-velvet {
+  background: linear-gradient(180deg, #565D68 0%, #454B55 58%, #2B3038 100%);
+  color: #F4F5F6;
+  border: 1px solid rgba(230, 231, 233, 0.28);
+  box-shadow:
+    0 10px 26px -8px rgba(69, 75, 85, 0.65),
+    inset 0 1px 0 rgba(230, 231, 233, 0.34);
+  transition:
+    filter 180ms ease,
+    box-shadow 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-bordeaux-velvet:hover {
+    filter: brightness(1.08);
+    box-shadow:
+      0 14px 32px -8px rgba(69, 75, 85, 0.78),
+      inset 0 1px 0 rgba(230, 231, 233, 0.45);
+  }
+}
+
+.mask-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
+}
+
+/* Velvet Bordeaux Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0D11;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 173, 182, 0.32);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 231, 233, 0.48);
+}
+
+:focus-visible {
+  outline: 2px solid #E6E7E9;
+  outline-offset: 2px;
+}
+
+/* Polish tipografi: judul rapat & seimbang, paragraf tidak yatim */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h3 {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Garis tepi gambar 1px netral (putih 10% di mode gelap) untuk kedalaman yang konsisten */
+.img-outline {
+  outline: 1px solid oklch(1 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+.pressable {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+.pressable:active {
+  transform: scale(0.96);
+}
+
+.hover-lift {
+  transition:
+    transform 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
+    border-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Velvet Bordeaux Layered Depth Shadows */
+.shadow-beautiful-sm {
+  box-shadow:
+    0 4px 12px -2px rgba(6, 7, 9, 0.65),
+    0 1px 0 rgba(230, 231, 233, 0.1) inset;
+}
+
+.shadow-beautiful-md {
+  box-shadow:
+    0 18px 40px -14px rgba(6, 7, 9, 0.78),
+    0 4px 12px -2px rgba(6, 7, 9, 0.5),
+    0 1px 0 rgba(230, 231, 233, 0.14) inset;
+}
+
+.shadow-beautiful-lg {
+  box-shadow:
+    0 32px 68px -20px rgba(6, 7, 9, 0.88),
+    0 8px 20px -4px rgba(6, 7, 9, 0.6),
+    0 1px 0 rgba(230, 231, 233, 0.18) inset;
+}
+
+/* ── Senter Inspeksi: lapisan sorot yang mengikuti kursor ──────────────── */
+.sentor-panel {
+  --torch-r: 270px;
+}
+@media (max-width: 640px) {
+  .sentor-panel {
+    --torch-r: 180px;
+  }
+}
+
+.sentor-layer {
+  mask-image: radial-gradient(
+    circle var(--torch-r) at var(--torch-x, 50%) var(--torch-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.74) 44%,
+    transparent 78%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--torch-r) at var(--torch-x, 50%) var(--torch-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.74) 44%,
+    transparent 78%
+  );
+  transition: opacity 340ms var(--ease-out);
+}
+
+.sentor-layer[data-revealed="true"] {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+/* Cincin cahaya tipis di tepi sorot, dibuat murni dari gradien */
+.sentor-rim {
+  background: radial-gradient(
+    circle var(--torch-r) at var(--torch-x, 50%) var(--torch-y, 50%),
+    transparent 68%,
+    rgba(255, 255, 255, 0.13) 84%,
+    transparent 97%
+  );
+}
+
+/* ── Lembar Teknis: grain hidup yang dibatasi pada panel ───────────────── */
+.blueprint-grain::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  animation: blueprint-jitter 1.1s steps(4) infinite;
+  pointer-events: none;
+}
+
+@keyframes blueprint-jitter {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-30px, -26px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-grain::after {
+    animation: none;
+  }
+}
+
+/* Penggaris tick untuk sudut lembar teknis */
+.ruler-ticks {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.55) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+  }
+  .print-white-sheet {
+    background: #ffffff !important;
+    color: #09090b !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+  .print-white-sheet * {
+    color: #18181b !important;
+    background: transparent !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === Lapisan dinamis: aurora hero, kilau teks, sapuan cahaya tombol === */
+@keyframes aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(46px, 28px, 0) scale(1.14); }
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+  animation: aurora-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer-slide {
+  to { background-position: -200% 0; }
+}
+.text-shimmer {
+  background: linear-gradient(110deg, #ffffff 42%, #9d9da8 50%, #ffffff 58%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-slide 5.5s linear infinite;
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.22) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-shine:hover::after {
+    transform: translateX(130%);
+  }
+}
+
+/* Aurora lebih ringan di ponsel (hemat GPU, tetap hidup) */
+@media (max-width: 767px) {
+  .aurora-blob {
+    filter: blur(42px);
+  }
+}
+
+/* Teks outline untuk pita tipografi besar */
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.38);
+  color: transparent;
+}
+
+/* Sorotan cahaya mengikuti kursor pada kartu (desktop, pointer halus) */
+.spot-glow {
+  position: relative;
+}
+.spot-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.085), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spot-glow:hover::before {
+    opacity: 1;
+  }
+}
+
+/* === Dinamis tambahan (12 Des 2026): beam, float, napas cahaya, denyut === */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes beam-rotate {
+  to { --beam-angle: 360deg; }
+}
+.beam-border {
+  position: relative;
+}
+.beam-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--beam-angle), transparent 0 62%, rgba(201, 205, 212, 0.75) 74%, rgba(168, 173, 182, 0.25) 82%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: beam-rotate 7s linear infinite;
+  z-index: 1;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -9px, 0); }
+}
+.float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.12); }
+}
+.glow-breathe {
+  animation: glow-breathe 5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(201, 205, 212, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(201, 205, 212, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 205, 212, 0); }
+}
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-out infinite;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes sheen-sweep {
+  0% { transform: translateX(-130%) skewX(-12deg); }
+  55%, 100% { transform: translateX(240%) skewX(-12deg); }
+}
+.sheen-auto {
+  position: relative;
+  overflow: hidden;
+}
+.sheen-auto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  background: linear-gradient(100deg, transparent, rgba(230, 231, 233, 0.09), transparent);
+  animation: sheen-sweep 6.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* === Carbon Glass (12 Des 2026): glassmorphism graphite/slate/vapor ===
+   Carbon Void #060709 · Cold Graphite #171A21 · Aero Slate #858A92 · Vapor White #E6E7E9
+   Kaca buram di atas bola cahaya perak, tepi specular, grain halus. */
+.bg-obsidian-silk {
+  background-color: #060709;
+  background-image:
+    radial-gradient(ellipse 62% 44% at 82% 6%, rgba(230, 231, 233, 0.16) 0%, rgba(133, 138, 146, 0.10) 38%, transparent 72%),
+    radial-gradient(ellipse 52% 40% at 8% 38%, rgba(201, 205, 212, 0.11) 0%, rgba(69, 75, 85, 0.14) 46%, transparent 74%),
+    radial-gradient(ellipse 70% 52% at 64% 88%, rgba(133, 138, 146, 0.12) 0%, rgba(23, 26, 33, 0.20) 48%, transparent 78%),
+    linear-gradient(180deg, #0B0D11 0%, #060709 42%, #0B0D11 100%);
+}
+
+.bg-silk-sheen-panel {
+  background-color: rgba(23, 26, 33, 0.55);
+  background-image:
+    radial-gradient(ellipse 80% 62% at 14% 8%, rgba(230, 231, 233, 0.10) 0%, transparent 62%),
+    linear-gradient(150deg, rgba(230, 231, 233, 0.07) 0%, rgba(23, 26, 33, 0.42) 52%, rgba(6, 7, 9, 0.66) 100%);
+}
+
+.glass-obsidian {
+  background: linear-gradient(155deg, rgba(230, 231, 233, 0.09) 0%, rgba(23, 26, 33, 0.46) 46%, rgba(6, 7, 9, 0.72) 100%);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  box-shadow:
+    0 28px 64px -20px rgba(0, 0, 0, 0.85),
+    0 2px 8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(230, 231, 233, 0.28),
+    inset 0 -1px 0 rgba(230, 231, 233, 0.05);
+}
+
+.glass-obsidian::before {
+  background: linear-gradient(
+    140deg,
+    rgba(230, 231, 233, 0.42) 0%,
+    rgba(133, 138, 146, 0.16) 46%,
+    rgba(230, 231, 233, 0.08) 100%
+  );
+}
+
+.glass-inner {
+  background: linear-gradient(160deg, rgba(230, 231, 233, 0.06) 0%, rgba(11, 13, 17, 0.52) 100%);
+  border: 1px solid rgba(230, 231, 233, 0.13);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 231, 233, 0.14),
+    0 12px 32px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* Bola cahaya perak di belakang kaca (seperti mockup glassmorphism) */
+.aurora-blob {
+  filter: blur(58px);
+}
+@media (max-width: 767px) {
+  .aurora-blob { filter: blur(38px); }
+  .glass-obsidian {
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+  }
+}
+
+/* === DNA UI K3Tools (12 Des 2026): command center Operate ===
+   Panel solid graphite rounded besar, chip ikon, pill status, tombol pill,
+   tipografi Bricolage + Manrope + JetBrains Mono, dekorasi seminimal K3Tools. */
+.glass-obsidian {
+  background: linear-gradient(180deg, #14171E 0%, #0E1015 100%);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border-radius: 24px;
+  box-shadow:
+    0 18px 44px -20px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(230, 231, 233, 0.10);
+}
+.glass-obsidian::before {
+  background: linear-gradient(160deg, rgba(230,231,233,0.20) 0%, rgba(133,138,146,0.10) 55%, rgba(230,231,233,0.05) 100%);
+}
+.glass-inner {
+  background: #171A21;
+  border: 1px solid rgba(230, 231, 233, 0.09);
+  border-radius: 16px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(230, 231, 233, 0.06);
+}
+.bg-silk-sheen-panel {
+  background-color: #10131A;
+  background-image: linear-gradient(180deg, rgba(230,231,233,0.045) 0%, rgba(23,26,33,0.0) 42%);
+}
+h1, h2, h3, .font-display {
+  letter-spacing: -0.02em;
+}
+button, a[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button:active, a:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active, a:active { transform: none; }
+}
+/* Beam & sheen dimatikan: dekorasi adalah data, seperti K3Tools */
+.beam-border::after, .sheen-auto::before { display: none; }
+.aurora-blob { opacity: 0.55; }
+
+/* === Anti-slop pass (12 Des 2026 malam): buang kartu-di-dalam-kartu ===
+   Diagnosis: semua seksi = kartu gelap sama, di dalamnya kartu lagi,
+   eyebrow mono di mana-mana, ikon lingkaran seragam -> rasa template AI.
+   Obat: permukaan datar carbon, seksi editorial tanpa kotak, garis rambut
+   sebagai pemisah, hierarki dari tipografi & ruang, bukan dari wadah. */
+.bg-obsidian-silk {
+  background-color: #060709;
+  background-image: none;
+}
+.aurora-blob { display: none; }
+.silk-noise-overlay { display: none; }
+
+.glass-obsidian {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid rgba(230, 231, 233, 0.14);
+}
+.glass-obsidian::before { display: none; }
+
+.glass-inner {
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(230, 231, 233, 0.10);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.bg-silk-sheen-panel {
+  background-color: transparent;
+  background-image: none;
+}
+
+.stack-card-surface {
+  background-color: #10131A;
+  background-image: none;
+}
+
+/* Anti-slop: eyebrow mono tidak lagi berteriak di semua seksi */
+.font-mono.uppercase {
+  letter-spacing: 0.08em;
+}
+
+/* === Glassmorphism terasa (12 Des 2026 malam) ===
+   Kaca buram sungguhan di atas bola perak/chrome, seperti referensi Rizki:
+   slab kaca translusen, tepi specular, highlight dalam, bayangan dalam.
+   Struktur editorial anti-slop di dalam kaca dipertahankan. */
+.bg-obsidian-silk {
+  background-color: #060709;
+  background-image:
+    radial-gradient(circle 340px at 88% 4%, rgba(230,231,233,0.34) 0%, rgba(168,173,182,0.16) 42%, transparent 70%),
+    radial-gradient(circle 260px at 4% 22%, rgba(201,205,212,0.22) 0%, rgba(133,138,146,0.10) 46%, transparent 72%),
+    radial-gradient(circle 420px at 78% 52%, rgba(230,231,233,0.20) 0%, rgba(133,138,146,0.09) 44%, transparent 72%),
+    radial-gradient(circle 300px at 12% 78%, rgba(201,205,212,0.18) 0%, transparent 70%),
+    radial-gradient(circle 380px at 92% 94%, rgba(230,231,233,0.24) 0%, rgba(168,173,182,0.10) 46%, transparent 72%),
+    linear-gradient(180deg, #0B0D11 0%, #060709 30%, #0B0D11 62%, #060709 100%);
+  background-attachment: fixed;
+}
+
+.glass-obsidian {
+  background: linear-gradient(155deg, rgba(230,231,233,0.10) 0%, rgba(23,26,33,0.38) 42%, rgba(6,7,9,0.55) 100%);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(230,231,233,0.16);
+  border-radius: 24px;
+  box-shadow:
+    0 32px 72px -24px rgba(0,0,0,0.85),
+    inset 0 1px 0 rgba(255,255,255,0.32),
+    inset 0 -1px 0 rgba(230,231,233,0.06),
+    inset 1px 0 0 rgba(230,231,233,0.08);
+}
+.glass-obsidian::before {
+  display: block;
+  background: linear-gradient(140deg, rgba(255,255,255,0.45) 0%, rgba(230,231,233,0.10) 38%, transparent 62%);
+}
+
+.glass-inner {
+  background: linear-gradient(160deg, rgba(230,231,233,0.07) 0%, rgba(11,13,17,0.34) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(230,231,233,0.12);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    0 16px 36px -20px rgba(0,0,0,0.75);
+}
+
+@media (max-width: 767px) {
+  .glass-obsidian {
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border-radius: 20px;
+  }
+}
+
+/* Slab kaca per seksi: isi editorial melayang di atas bola perak */
+#keahlian, #kredensial, #angka, #lapangan, #karya, #prototipe, #lapis, #lembar, #faq, #profil {
+  background: linear-gradient(155deg, rgba(230,231,233,0.08) 0%, rgba(23,26,33,0.34) 44%, rgba(6,7,9,0.50) 100%);
+  backdrop-filter: blur(22px) saturate(148%);
+  -webkit-backdrop-filter: blur(22px) saturate(148%);
+  border: 1px solid rgba(230,231,233,0.15);
+  border-radius: 24px;
+  box-shadow:
+    0 32px 72px -28px rgba(0,0,0,0.85),
+    inset 0 1px 0 rgba(255,255,255,0.28);
+  padding-left: clamp(16px, 3.5vw, 40px);
+  padding-right: clamp(16px, 3.5vw, 40px);
+}
+@media (max-width: 767px) {
+  #keahlian, #kredensial, #angka, #lapangan, #karya, #prototipe, #lapis, #lembar, #faq, #profil {
+    backdrop-filter: blur(16px) saturate(142%);
+    -webkit-backdrop-filter: blur(16px) saturate(142%);
+    border-radius: 20px;
+  }
+}
+
+/* Semua foto & elemen terbungkus kaca: bingkai kaca pada gambar */
+main img {
+  background: linear-gradient(155deg, rgba(230,231,233,0.14), rgba(23,26,33,0.30));
+  border: 1px solid rgba(230,231,233,0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.25),
+    0 20px 44px -22px rgba(0,0,0,0.8);
+}
+main figure {
+  background: linear-gradient(155deg, rgba(230,231,233,0.08), rgba(11,13,17,0.36));
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(230,231,233,0.13);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 24px 52px -26px rgba(0,0,0,0.85);
+}
+main figure img { border: none; box-shadow: none; background: transparent; }
+
+/* Seksi yang terlewat dari slab kaca + napas vertikal slab */
+#senter, #sistem {
+  background: linear-gradient(155deg, rgba(230,231,233,0.08) 0%, rgba(23,26,33,0.34) 44%, rgba(6,7,9,0.50) 100%);
+  backdrop-filter: blur(22px) saturate(148%);
+  -webkit-backdrop-filter: blur(22px) saturate(148%);
+  border: 1px solid rgba(230,231,233,0.15);
+  border-radius: 24px;
+  box-shadow: 0 32px 72px -28px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.28);
+  padding: clamp(20px, 4vw, 44px) clamp(16px, 3.5vw, 40px);
+}
+#keahlian, #kredensial, #angka, #lapangan, #karya, #prototipe, #lapis, #lembar, #faq, #profil {
+  padding-top: clamp(20px, 4vw, 44px);
+  padding-bottom: clamp(20px, 4vw, 44px);
+}
+
+/* Kartu sticky-stack Lapis Kendali WAJIB opak penuh (pelajaran AGENTS.md):
+   aturan glassmorphism .glass-obsidian di atas menimpa .stack-card-surface
+   karena urutan file, jadi permukaan tumpuk ditegaskan ulang di akhir dengan
+   spesifisitas lebih tinggi — gradasi graphite padat tanpa alfa tembus,
+   tanpa backdrop blur, kartu di bawah tidak menyusup terlihat. */
+.glass-obsidian.stack-card-surface {
+  background-color: #0E1015;
+  background-image:
+    radial-gradient(ellipse 78% 66% at 16% 12%, rgba(168, 173, 182, 0.17) 0%, rgba(69, 75, 85, 0.13) 46%, transparent 76%),
+    linear-gradient(145deg, #1E222B 0%, #10131A 56%, #060709 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* === Pass dinamis menyeluruh (14 Des 2026) ===
+   Porto terasa hidup: reveal berlapis, hairline menggambar, orb parallax,
+   sheen kaca mengikuti pointer, hover terangkat, gambar zoom halus.
+   Disiplin: 150–820ms ease-out expo, transform/opacity/filter saja,
+   reduced-motion mematikan semuanya di bawah. */
+:root {
+  --ease-dyn: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll-reveal berlapis (diatur DynamicMotion) */
+main [data-dyn],
+footer [data-dyn] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 720ms var(--ease-dyn) var(--dyn-delay, 0ms),
+    transform 720ms var(--ease-dyn) var(--dyn-delay, 0ms),
+    filter 720ms var(--ease-dyn) var(--dyn-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+main [data-dyn="h2"],
+footer [data-dyn="h2"] {
+  transform: translate3d(0, 18px, 0);
+  filter: blur(8px);
+}
+main [data-dyn="figure"] {
+  transform: translate3d(0, 30px, 0) scale(0.985);
+}
+main [data-dyn].dyn-in,
+footer [data-dyn].dyn-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+@media (max-width: 767px) {
+  main [data-dyn],
+  footer [data-dyn] {
+    transform: translate3d(0, 18px, 0);
+    filter: blur(4px);
+    transition-duration: 560ms;
+  }
+  main [data-dyn="figure"] {
+    transform: translate3d(0, 20px, 0) scale(0.99);
+  }
+}
+
+/* Hairline atas seksi menggambar masuk */
+main section[id] {
+  position: relative;
+}
+main section[id]::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(230, 231, 233, 0.55) 18%,
+    rgba(230, 231, 233, 0.55) 82%,
+    transparent
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1100ms var(--ease-dyn) 120ms;
+  pointer-events: none;
+  z-index: 2;
+}
+main section[id].dyn-section-in::after {
+  transform: scaleX(1);
+}
+
+/* Orb perak parallax di belakang kaca (lapisan kedalaman) */
+.dyn-orb {
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle,
+    rgba(230, 231, 233, 0.20) 0%,
+    rgba(168, 173, 182, 0.10) 45%,
+    transparent 70%
+  );
+  filter: blur(46px);
+  will-change: transform;
+}
+@media (max-width: 767px) {
+  .dyn-orb {
+    filter: blur(34px);
+    opacity: 0.7;
+  }
+}
+
+/* Kartu kaca: hover terangkat + sheen mengikuti pointer */
+.glass-inner,
+.dyn-sheen {
+  position: relative;
+}
+.glass-inner::after,
+.dyn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 380ms ease;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glass-inner {
+    transition:
+      transform 320ms var(--ease-dyn),
+      box-shadow 320ms var(--ease-dyn),
+      border-color 260ms ease;
+  }
+  .glass-inner:hover {
+    transform: translateY(-4px);
+    border-color: rgba(230, 231, 233, 0.26);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 28px 52px -22px rgba(0, 0, 0, 0.85);
+  }
+  .glass-inner:hover::after,
+  .dyn-sheen:hover::after {
+    opacity: 1;
+  }
+  .hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 30px 56px -22px rgba(0, 0, 0, 0.88),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* Gambar zoom halus di dalam frame kaca */
+main figure {
+  overflow: clip;
+}
+main figure img,
+main button img {
+  transition: transform 900ms var(--ease-dyn);
+}
+@media (hover: hover) and (pointer: fine) {
+  main figure:hover img {
+    transform: scale(1.04);
+  }
+  main button:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Tautan teks: underline menggambar */
+main a:not(.pressable):not([class*="rounded"]),
+footer a:not(.pressable):not([class*="rounded"]) {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    background-size 450ms var(--ease-dyn),
+    color 200ms ease;
+}
+main a:not(.pressable):not([class*="rounded"]):hover,
+footer a:not(.pressable):not([class*="rounded"]):hover {
+  background-size: 100% 1px;
+}
+
+/* Ikon panah/tombol bergeser halus saat hover */
+.btn-bordeaux-pearl svg,
+.btn-bordeaux-velvet svg,
+a[target="_blank"] svg {
+  transition: transform 280ms var(--ease-dyn);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-bordeaux-pearl:hover svg,
+  .btn-bordeaux-velvet:hover svg,
+  a[target="_blank"]:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Chip skill hero masuk berurutan */
+@keyframes dyn-chip-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.dyn-chip {
+  animation: dyn-chip-in 560ms var(--ease-dyn) both;
+  transition:
+    transform 240ms var(--ease-dyn),
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dyn-chip:hover {
+    transform: translateY(-2px);
+    border-color: rgba(230, 231, 233, 0.45);
+    background-color: rgba(69, 75, 85, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-dyn] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  main section[id]::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+  .dyn-orb {
+    display: none;
+  }
+  .dyn-chip {
+    animation: none;
+  }
+  main figure img,
+  main button img {
+    transition: none;
+  }
+}
+
+/* Equalizer toggle musik navbar: diam saat off, menari saat lagu jalan */
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.music-eq > span {
+  width: 2.5px;
+  border-radius: 999px;
+  background: currentColor;
+  height: 4px;
+  transition: height 200ms ease-out;
+}
+.music-eq > span:nth-child(2) { height: 7px; }
+.music-eq > span:nth-child(3) { height: 5px; }
+.music-eq > span:nth-child(4) { height: 8px; }
+.music-eq--playing > span {
+  animation: music-eq-bounce 900ms ease-in-out infinite;
+}
+.music-eq--playing > span:nth-child(2) { animation-delay: 180ms; animation-duration: 760ms; }
+.music-eq--playing > span:nth-child(3) { animation-delay: 360ms; animation-duration: 1040ms; }
+.music-eq--playing > span:nth-child(4) { animation-delay: 90ms; animation-duration: 820ms; }
+.music-eq--loading > span {
+  animation: music-eq-bounce 600ms ease-in-out infinite;
+  opacity: 0.65;
+}
+@keyframes music-eq-bounce {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-eq--playing > span,
+  .music-eq--loading > span {
+    animation: none;
+    height: 9px;
+  }
+}
+
+/* === Geometri anti-slop (16 Des 2026, kritik Rizki: bentukan AI slop) ===
+   Bukan ganti warna: bentuk diubah. Slab raksasa radius seragam dibongkar
+   jadi ritme editorial — hero terbuka tanpa kotak, seksi bergantian antara
+   panel kaca potong asimetris (sudut tajam/lembut berselang) dan pita
+   terbuka ber-hairline, kartu di dalam kartu diratakan jadi baris, tombol
+   persegi potong satu sudut, foto bingkai tajam full frame. Kaca Carbon
+   tetap di semua permukaan interaktif. */
+.geo-hero { border-top: 1px solid rgba(230,231,233,0.22); }
+.geo-photo {
+  background: linear-gradient(155deg, rgba(230,231,233,0.10) 0%, rgba(23,26,33,0.38) 48%, rgba(6,7,9,0.55) 100%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(230,231,233,0.16);
+  border-radius: 4px 28px 4px 28px;
+  padding: 10px 10px 14px;
+  box-shadow: 0 32px 72px -28px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+.geo-photo > div { border-radius: 2px 20px 2px 20px; }
+.geo-photo img { border: none; box-shadow: none; background: transparent; }
+
+/* Panel kaca: potong asimetris, bukan radius seragam 24px di semua sudut */
+.glass-obsidian { border-radius: 4px 28px 4px 28px; }
+.glass-inner { border-radius: 3px 16px 3px 16px; }
+main figure { border-radius: 4px 22px 4px 22px; }
+
+/* Ritme seksi: sebagian pita terbuka ber-hairline, bukan slab semua */
+#angka, #lapis, #faq {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-top: 1px solid rgba(230,231,233,0.20);
+  border-radius: 0;
+  box-shadow: none;
+  padding-left: clamp(4px, 1.5vw, 16px);
+  padding-right: clamp(4px, 1.5vw, 16px);
+}
+#keahlian, #kredensial, #lapangan, #karya, #prototipe, #lembar, #profil, #senter, #sistem {
+  border-radius: 4px 28px 4px 28px;
+}
+
+/* Kartu di dalam kartu diratakan: permukaan dalam jadi baris hairline */
+.glass-obsidian .glass-inner,
+#keahlian .glass-inner, #kredensial .glass-inner, #lapangan .glass-inner,
+#karya .glass-inner, #prototipe .glass-inner, #profil .glass-inner {
+  background: linear-gradient(160deg, rgba(230,231,233,0.045) 0%, rgba(11,13,17,0.20) 100%);
+  border-color: rgba(230,231,233,0.10);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Tombol persegi potong satu sudut, bukan pill di mana-mana
+   (navbar/dock/musik tetap pill — itu bahasa kontrolnya) */
+main [class*="rounded-[20px]"],
+footer [class*="rounded-[20px]"] { border-radius: 4px 16px 4px 16px !important; }
+main [class*="rounded-2xl"], main [class*="rounded-3xl"] { border-radius: 4px 20px 4px 20px; }
+main [class*="rounded-xl"] { border-radius: 3px 14px 3px 14px; }
+
+/* Judul seksi: skala editorial lebih tegas, tanpa eyebrow */
+main section h2 { letter-spacing: -0.03em; }
+
+/* Badge pill & eyebrow mono di isi halaman diratakan jadi label editorial */
+main [class*="rounded-full"][class*="border"] {
+  border-radius: 3px 12px 3px 12px;
+  background: transparent;
+}
+main .font-mono.uppercase {
+  font-family: inherit;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+/* Saran DeepSeek yang dipakai: orb diredam (tidak dibuang — kaca butuh
+   cahaya di belakangnya), hover tidak lagi mengambang, focus persegi */
+.dyn-orb { opacity: 0.55; }
+main .hover-lift:hover { transform: none; border-color: rgba(230,231,233,0.34); }
+main :focus-visible { outline: 2px solid rgba(230,231,233,0.85); outline-offset: 2px; border-radius: 0; }
